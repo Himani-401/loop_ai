@@ -14,9 +14,7 @@ This project implements an asynchronous, rate-limited data ingestion system with
 
 ## 🛠 Tech Stack
 - FastAPI + Uvicorn
-- Python async background workers
-- In-memory queueing
-- UUID-based tracking
+
 
 ---
 
@@ -63,3 +61,6 @@ def test_priority_and_rate_limit():
 
     status_low = client.get(f"/status/{id1}").json()
     assert status_low["batches"][0]["status"] in ["triggered", "completed"]
+
+
+![image](https://github.com/user-attachments/assets/5b8f60ee-d1ea-4c3f-8ee8-6c76b284226b)
