@@ -1,8 +1,9 @@
-from typing import List, Literal, Dict
-from pydantic import BaseModel
+from typing import List, Literal
+
+from pydantic import BaseModel, Field
 
 class IngestRequest(BaseModel):
-    ids: List[int]
+    ids: List[int] = Field(min_length=1)
     priority: Literal["HIGH", "MEDIUM", "LOW"]
 
 class IngestResponse(BaseModel):

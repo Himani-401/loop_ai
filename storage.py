@@ -1,6 +1,6 @@
 from typing import Dict
-from models import IngestRequest, BatchStatus
-from collections import defaultdict
+
+from models import IngestRequest
 
 db: Dict[str, Dict] = {}
 
@@ -26,7 +26,7 @@ def get_status(ingestion_id):
 
 def _calculate_status(ingestion_id):
     statuses = [v["status"] for v in db[ingestion_id]["batches"].values()]
-    if all(s == "yet_to_start" for s in statuses):
+    if not statuses or all(s == "yet_to_start" for s in statuses):
         return "yet_to_start"
     if all(s == "completed" for s in statuses):
         return "completed"
