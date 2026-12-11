@@ -1,8 +1,19 @@
-# Loop AI Ingestion API
+# Loop AI Priority-Based Ingestion API
 
-A small FastAPI backend for accepting ID lists, splitting them into batches of
-three, and processing queued batches in priority order (`HIGH`, `MEDIUM`, then
-`LOW`).
+An asynchronous FastAPI backend that accepts ID lists, splits them into batches
+of three, and processes queued batches in priority order (`HIGH`, `MEDIUM`,
+then `LOW`).
+
+## Features
+
+- Submit jobs with `HIGH`, `MEDIUM`, or `LOW` priority.
+- Track per-batch and overall ingestion status.
+- Health check at `/health`.
+- Interactive API documentation at `/docs`.
+
+Processing is simulated. The default delay is five seconds per batch plus one
+second per ID; set `BATCH_PROCESSING_DELAY_SECONDS` and
+`ITEM_PROCESSING_DELAY_SECONDS` to adjust it.
 
 ## Run locally
 
@@ -10,10 +21,6 @@ three, and processing queued batches in priority order (`HIGH`, `MEDIUM`, then
 python -m pip install -r requirements.txt
 uvicorn main:app --reload
 ```
-
-Open [http://localhost:8000/docs](http://localhost:8000/docs) for the
-interactive API documentation. The health endpoint is
-[http://localhost:8000/health](http://localhost:8000/health).
 
 ## Try it
 
@@ -33,8 +40,14 @@ Invoke-RestMethod http://localhost:8000/status/<ingestion_id>
 ```
 
 Requests require at least one ID and a priority of `HIGH`, `MEDIUM`, or `LOW`.
-Processing is simulated; the delay can be adjusted with
-`BATCH_PROCESSING_DELAY_SECONDS` and `ITEM_PROCESSING_DELAY_SECONDS`.
+
+## Deploy to Render
+
+The included `render.yaml` defines a free Render web service. Connect this
+GitHub repository in Render and create a Blueprint from the repository; Render
+will build and start the API using that configuration. After deployment, visit
+`https://<your-service>.onrender.com/docs` and check
+`https://<your-service>.onrender.com/health`.
 
 ## Tests
 
@@ -44,7 +57,7 @@ pytest -q
 
 ## Demo limitations
 
-Ingestion records and the priority queue are held in memory. They are lost when
-the process restarts, and this demo should run as a single application process.
-Use durable storage and a distributed task queue before deploying for
-production workloads.
+Ingestion records and the queue are held in memory, so they are lost when the
+process restarts. Run one application process only. This backend is suitable
+for a demonstration, not production workloads; production use needs durable
+storage and a distributed task queue.
