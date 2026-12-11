@@ -11,6 +11,8 @@ then `LOW`).
 - Health check at `/health`.
 - Interactive API documentation at `/docs`.
 
+The root URL (`/`) redirects to `/docs`.
+
 Processing is simulated. The default delay is five seconds per batch plus one
 second per ID; set `BATCH_PROCESSING_DELAY_SECONDS` and
 `ITEM_PROCESSING_DELAY_SECONDS` to adjust it.
@@ -46,7 +48,7 @@ Requests require at least one ID and a priority of `HIGH`, `MEDIUM`, or `LOW`.
 The included `render.yaml` defines a free Render web service. Connect this
 GitHub repository in Render and create a Blueprint from the repository; Render
 will build and start the API using that configuration. After deployment, visit
-`https://<your-service>.onrender.com/docs` and check
+`https://<your-service>.onrender.com/` to open the API docs and check
 `https://<your-service>.onrender.com/health`.
 
 ## Tests

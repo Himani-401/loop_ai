@@ -64,3 +64,10 @@ def test_ingestion_lifecycle_and_priority(monkeypatch):
 def test_ingest_requires_at_least_one_id():
     with pytest.raises(ValidationError):
         IngestRequest(ids=[], priority="HIGH")
+
+
+def test_root_redirects_to_api_docs():
+    response = asyncio.run(main.root())
+
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
